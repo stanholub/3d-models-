@@ -1,16 +1,23 @@
 // =====================================================================
 //  Chassis PCC (konwersja na karabinek) do Walther PDP Full Size 4,5"
-//  v1.3 - druk FDM bez podpór, OpenSCAD 2021.01+
+//  v2.0 (skrzynka) - druk FDM bez podpór, OpenSCAD 2021.01+
 //  Wartości domyślne: PETG na Bambu Lab P2S (stół 256 x 256 mm).
 //
-//  Koncepcja (jak w fabrycznych zestawach typu "20/20"):
+//  Koncepcja:
 //    * dwie połówki (lewa/prawa) skręcane śrubami M5 zaciskają się na
 //      szynie Picatinny pod lufą; dwie śruby przechodzą przez rowki
 //      szyny i przenoszą odrzut,
-//    * zamek pistoletu zostaje odkryty od góry (celownik zostaje na
-//      zamku) i cofa się w tunel za pistoletem,
+//    * od v2.0 połówki tworzą zamkniętą skrzynkę wokół zamka: ściany na
+//      pełną wysokość i strop nad zamkiem. Stropy obu połówek spina
+//      szyna górna (Picatinny pod celownik), wsunięta jaskółczym ogonem
+//      na całej długości. Zamknięty przekrój jest wielokrotnie
+//      sztywniejszy od dwóch otwartych pasów z v1,
+//    * okna: do przeładowania (z obu stron, przy tylnych nacięciach
+//      zamka), wyrzutowe (z prawej) oraz pod dźwignie zwalniacza zamka i
+//      zaczepy rozkładania (z obu stron, nad spustem),
+//    * celownik przenosi się z zamka na szynę górną,
 //    * kolba ma pióro wchodzące między połówki (4 śruby M5),
-//    * pasy wzdłuż zamka są zbrojone 4 prętami gwintowanymi M5.
+//    * w narożnikach stropu są 2 pręty gwintowane M5.
 //
 //  Każda część leży na stole płaską powierzchnią i jest "polem
 //  wysokości" (brak nawisów), więc drukuje się bez podpór.
@@ -22,17 +29,16 @@
 //        +Z do góry,
 //    Y = 0 w płaszczyźnie symetrii, +Y = lewa strona strzelca.
 //
-//  UWAGA: od v1.2 wymiary pistoletu są odczytane ze zdjęć egzemplarza
-//  z przyłożonym szablonem v1.1 i linijką (dokładność ok. +-1 mm), nie
-//  z suwmiarki. v1.3: poprawki z przymiarki szablonu v1.2 (odsłonięte
-//  obie dźwignie zwalniacza zamka, opora odsunięta za dłuższy ogon).
-//  Przed drukiem połówek wydrukuj sprawdziany
-//  (part = "rail_gauge", "profile_gauge", "profile_gauge_L").
+//  UWAGA: wymiary pistoletu są odczytane ze zdjęć egzemplarza z
+//  przyłożonymi szablonami i linijką (dokładność ok. +-1 mm), nie z
+//  suwmiarki. Wysokość zamka i przyrządów (slide_h, sight_h) jest z
+//  jednego zdjęcia: przed drukiem połówek wydrukuj sprawdzian przekroju
+//  (part = "section_gauge") i oba szablony boku.
 // =====================================================================
 
 /* [Wybór części] */
 // Co wygenerować. Części inne niż "assembly" i "pistol" są ustawione do druku.
-part = "assembly"; // [assembly, chassis_L, chassis_R, stock, acc_rail, rail_gauge, profile_gauge, profile_gauge_L, pistol]
+part = "assembly"; // [assembly, chassis_L, chassis_R, top_rail, stock, acc_rail, section_gauge, rail_gauge, profile_gauge, profile_gauge_L, pistol]
 // Pokaż makietę pistoletu na podglądzie złożenia
 show_pistol = true;
 // Położenie zamka na podglądzie: 0 = z przodu, 1 = pełny odrzut
@@ -47,8 +53,10 @@ print_rot = 45; // [0:45:90]
 slide_len = 186;
 // Szerokość zamka (najszersze miejsce)
 slide_w = 29.5;
-// Wysokość zamka od dolnej krawędzi (tylko makieta)
-slide_h = 27;
+// Wysokość zamka nad jego dolną krawędzią, bez przyrządów (zdjęcie: ok. 22-23)
+slide_h = 23;
+// Wysokość najwyższego przyrządu celowniczego (szczerbinki) nad zamkiem
+sight_h = 7;
 // Droga zamka do tyłu przy pełnym odrzucie
 slide_travel = 55;
 // O ile zamek wystaje do przodu poza czoło szyny (zmierzone: szyna kończy się ok. 1 mm za czołem zamka)
@@ -76,34 +84,25 @@ lock_play = 1.5;
 bt_over = 17;
 
 /* [ZMIERZ: położenia okien (X od tyłu zamka)] */
-// Początek płyt na wysokości szkieletu (obie strony). Przed nim cała
-// dźwignia zwalniacza zamka jest odsłonięta (v1.3: przesunięte z 74 wg
-// oznaczeń na szablonie v1.2)
-win_x1 = 91;
+// Początek płyt na wysokości szkieletu (obie strony). Przed nim są
+// odsłonięte dźwignie zwalniacza zamka (X ok. 40-89) i zaczepy
+// rozkładania (X ok. 91-102, Z 0..-13)
+win_x1 = 106;
 // Okno wyrzutowe łusek: tylna krawędź - 3 mm (zmierzone: okno X ok. 79-109)
 ej_x0 = 76;
 // Okno wyrzutowe łusek: przednia krawędź
 ej_x1 = 124;
-// Wysokość prawej ścianki pod oknem wyrzutowym (nad dolną krawędzią zamka)
-ej_top = 6;
-// O ile przed oknem (do tyłu) otworzyć prawą ściankę: łuska wylatuje,
-// gdy zamek jest już cofnięty o ok. 25-30 mm
+// O ile przed oknem wyrzutowym (do tyłu) zaczyna się okno w prawej
+// ścianie: łuska wylatuje, gdy zamek jest już cofnięty o ok. 25-30 mm
 ej_back = 36;
-// Okienko na zaczepy rozkładania (takedown). Domyślnie wyłączone: po
-// obniżeniu prawej ścianki pod wyrzut osłabiałoby prawą połówkę.
-// Położenie odczytane ze zdjęcia: zaczep ok. X 91-102, Z 0..-13.
-td_window = false;
-td_x0 = 88;
-td_x1 = 106;
-td_z0 = -12;
-td_z1 = -1;
+// Okna do przeładowania (obie strony): przód okna (tylne nacięcia
+// zamka są w X ok. 3-25). Tył okna wynika z tunelu.
+chg_x1 = 25;
+// Dolna krawędź okien do przeładowania i wyrzutowego nad linią zamka
+win_z0 = 6;
 // Położenie spustu (tylko do wyliczenia długości kolby)
 trig_x = 75;
 
-// Prawa płyta usztywniająca pod obniżoną ścianką. v1.3: domyślnie
-// wyłączona - zasłaniała prawą dźwignię zwalniacza zamka.
-rplate = false;
-rplate_x0 = 30;
 
 /* [Luzy] */
 // Luz zamka w tunelu na stronę
@@ -126,8 +125,18 @@ tongue_clr = 0.25;
 /* [Chassis] */
 // Grubość pasa obok zamka (PETG: 11; PA-CF wystarczy 9)
 strip_t = 11;
-// Górna krawędź pasów nad dolną krawędzią zamka
-z_top = 17.5;
+// Luz nad najwyższym przyrządem zamka (pod stropem)
+top_clr = 2.5;
+// Grubość stropu nad zamkiem
+top_t = 11;
+// Jaskółczy ogon szyny górnej: szerokość u góry (= podstawa Picatinny),
+// u dołu, głębokość, luz
+dt_wn = 15.67;
+dt_wb = 21;
+dt_h = 6;
+dt_clr = 0.25;
+// Górna krawędź okien pod stropem
+win_band = 3;
 // Dolna krawędź pasów
 z_s0 = 1.5;
 // Dolna krawędź płyt na wysokości szkieletu (nad palcem spustowym)
@@ -152,7 +161,7 @@ rod_d = 5;
 // Luz kanału pręta na średnicy
 rod_clr = 0.6;
 // Wysokości osi prętów nad dolną krawędzią zamka
-rod_z = [5.6, 13.4];
+// (oś prętów: w narożniku ściany i stropu, patrz rod_z niżej)
 // Otwór przelotowy M5
 bolt_d = 5.5;
 // Gniazdo łba M5 DIN 912 z podkładką DIN 125 (10 x 1 mm): średnica / głębokość.
@@ -197,19 +206,24 @@ z_blk1 = -1;                            // góra bloku (pod zamkiem)
 x_tun = -(slide_travel + tun_margin);   // tylna ściana tunelu
 x_rear = x_tun - rb_len;                // tył chassis
 x_bt = -(bt_over + bt_gap);             // opora za ogonem szkieletu
-x_s1 = ej_x1;                           // koniec pełnej wysokości pasa
+z_in = slide_h + sight_h + top_clr;     // spód stropu
+z_top = z_in + top_t;                   // wierzch połówek
+z_w1 = z_in - win_band;                 // górna krawędź okien
+x_chg0 = x_tun + 8;                     // tył okien do przeładowania
+x_ej1 = ej_x1 + 4;                      // przód okna wyrzutowego
+x_rb = x_rear + 8;                      // śruba szyny górnej
+rod_z = [z_in + top_t / 2];
 slot_x = [for (i = [0:3]) x_dc - slot_first - i * slot_pitch];
 lock_x = [for (i = lock_slots) slot_x[i]];
 z_lock = z_rail + 3 - bolt_d / 2 + 0.2; // oś śrub ryglujących (w rowku)
 z_clamp = z_rail - 9;                   // oś śrub zacisku
 ych = (ys_in + yo) / 2;                 // oś prętów w grubości pasa
 x_ejc = ej_x0 - ej_back;               // początek obniżenia prawej ścianki
-rod_x1 = x_s1 - 6;                      // przedni koniec prętów (lewa)
-rod_x1r = x_ejc - 4;                    // przedni koniec prętów (prawa)
+rod_x1 = x_nose - 6;                    // przedni koniec prętów
 tongue_t = stock_t;
 tng_x0 = x_tun - 4;                     // przód gniazda pióra
 tng_z0 = z_rb0 + 4;
-tng_z1 = z_top - 4;
+tng_z1 = 13.5;
 x_butt = trig_x - lop;
 
 // śruby poprzeczne [x, z]
@@ -288,13 +302,11 @@ function rail_cavity() = let (
     [frame_w / 2 + frame_clr, 40], [-1, 40]];
 
 // obrysy boczne (płaszczyzna XZ)
-xe = x_s1 + (z_top - z_blk1);
-function p_strip() = [[x_rear, z_s0 - 0.1], [x_rear, z_top], [x_s1, z_top],
-    [xe, z_blk1], [xe, z_blk1 - 1], [xe - 7, z_blk1 - 1],
-    [xe - 7, z_s0 - 0.1]];
+function p_strip() = [[x_rear, z_s0 - 0.1], [x_rear, z_top], [x_nose, z_top],
+    [x_nose, z_blk1 - 1], [x_rr + 5, z_blk1 - 1], [x_rr + 5, z_s0 - 0.1]];
 function p_plate() = [[win_x1, z_s0], [win_x1, z_f0 + 4], [win_x1 + 4, z_f0],
     [x_rr - 18, z_f0], [x_rr + 1, z_blk0], [x_rr + 5, z_blk0],
-    [x_rr + 5, z_blk1], [xe - 6, z_blk1], [xe - 6, z_s0]];
+    [x_rr + 5, z_blk1], [x_nose, z_blk1], [x_nose, z_s0]];
 function p_wall() = [[x_rear, z_rb0], [x_rear, z_s0], [x_bt, z_s0],
     [x_bt, z_floor0 + 5], [x_bt - 5, z_floor0],
     [x_tun + (z_floor0 - z_rb0), z_floor0], [x_tun, z_rb0]];
@@ -304,13 +316,18 @@ function p_core() = [[x_rear, z_rb0], [x_rear, z_top], [x_tun, z_top],
     [x_tun, z_rb0]];
 function p_block() = [[x_rr, z_blk0], [x_rr, z_blk1], [x_nose, z_blk1],
     [x_nose, z_blk0 + 4], [x_nose - 4, z_blk0]];
-// prawa płyta usztywniająca (pod obniżoną ścianką, nad palcem spustowym)
-function p_rplate() = [[rplate_x0, z_s0 + 0.1], [rplate_x0, z_f0 + 6],
-    [rplate_x0 + 6, z_f0], [win_x1 + 6, z_f0], [win_x1 + 6, z_s0 + 0.1]];
+// gniazdo jaskółczego ogona szyny górnej (płaszczyzna YZ, y >= 0)
+function p_dt_slot() = [[-1, z_top - dt_h - dt_clr],
+    [dt_wb / 2 + dt_clr, z_top - dt_h - dt_clr],
+    [dt_wn / 2 + dt_clr, z_top], [dt_wn / 2 + dt_clr, z_top + 1],
+    [-1, z_top + 1]];
 
 module half_solid(right = false) {
-    // pas obok zamka (zbrojony prętami) + zejście do bloku zacisku
+    // ściana obok zamka + zejście do bloku zacisku
     xz(p_strip(), ys_in, yo);
+    // strop nad zamkiem (do płaszczyzny podziału)
+    xz([[x_rear, z_in], [x_rear, z_top], [x_nose, z_top], [x_nose, z_in]],
+       0, ys_in + 0.1);
     // płyta na wysokości szkieletu
     xz(p_plate(), yf_in, yo);
     // ściany boczne tunelu i bloku tylnego
@@ -322,7 +339,6 @@ module half_solid(right = false) {
         xz(p_block(), clamp_gap / 2, yo);
         yz(rail_cavity(), x_rr - 1, x_nose + 1);
     }
-    if (right && rplate) xz(p_rplate(), yf_in, yo);
 }
 
 // Bryła ograniczająca ze schodkową fazką krawędzi od strony stołu
@@ -330,7 +346,6 @@ module half_solid(right = false) {
 module outline_2d(right = false) {
     polygon(p_strip()); polygon(p_plate()); polygon(p_wall());
     polygon(p_block());
-    if (right && rplate) polygon(p_rplate());
 }
 module envelope(right = false) {
     n = 4;
@@ -355,7 +370,21 @@ module half(right = false) {
 
         // kanały prętów zbrojących: kropla szpicem do góry w druku (-Y),
         // ścięta 0,6 mm nad okręgiem - bez zwisającego sklepienia
-        for (z = rod_z) rod_channel(z, right ? rod_x1r : rod_x1);
+        for (z = rod_z) rod_channel(z, rod_x1);
+
+        // gniazdo jaskółczego ogona szyny górnej (na całej długości)
+        yz(p_dt_slot(), x_rear - 1, x_nose + 1);
+        // śruba szyny górnej: pół otworu i pół gniazda nakrętki w każdej
+        // połówce (nakrętkę wkładasz przy składaniu)
+        translate([x_rb, 0, z_top - 18]) cylinder(d = bolt_d, h = 20);
+        translate([x_rb, 0, z_top - 15.5]) cylinder(d = nut_af / cos(30), h = nut_h, $fn = 6);
+
+        // okna do przeładowania (obie strony) i wyrzutowe (prawa)
+        xz([[x_chg0, win_z0], [x_chg0, z_w1], [chg_x1, z_w1], [chg_x1, win_z0]],
+           ys_in - 1, yo + 1);
+        if (right)
+            xz([[x_ejc, win_z0], [x_ejc, z_w1], [x_ej1, z_w1], [x_ej1, win_z0]],
+               ys_in - 1, yo + 1);
 
         // gniazdo pióra kolby
         translate([x_rear - 1, -1, tng_z0])
@@ -374,15 +403,6 @@ module half(right = false) {
                 cylinder(d = nut_af / cos(30), h = 4.4, $fn = 6);
         }
 
-        // okienko zaczepów rozkładania
-        if (td_window)
-            translate([td_x0, yf_in - 1, td_z0])
-                cube([td_x1 - td_x0, yo, td_z1 - td_z0]);
-
-        // prawa strona: obniżenie ścianki pod oknem wyrzutowym
-        if (right)
-            xz([[x_ejc, ej_top], [x_ejc, z_top - 2], [x_ejc - 3, z_top + 1],
-                [x_nose + 1, z_top + 1], [x_nose + 1, ej_top]], 0, yo + 1);
     }
     }
 }
@@ -444,6 +464,34 @@ module acc_rail() {
     }
 }
 
+// ---------------- szyna górna (Picatinny pod celownik) ----------------
+// Na całej długości chassis; od spodu jaskółczy ogon wsuwany od tyłu w
+// gniazdo utworzone przez stropy obu połówek. Z tyłu jedna śruba M5
+// z łbem stożkowym (DIN 7991) z nakrętką w bloku tylnym.
+// Modelowana w położeniu na chassis; do druku obrócona ogonem na stół.
+module top_rail() {
+    h = 9.4; zt = z_top;
+    difference() {
+        yz([[-dt_wb / 2, zt - dt_h], [dt_wb / 2, zt - dt_h], [dt_wn / 2, zt],
+            [pic_top / 2, zt + h - 2 * pic_v], [pic_w / 2, zt + h - pic_v],
+            [pic_top / 2, zt + h], [-pic_top / 2, zt + h],
+            [-pic_w / 2, zt + h - pic_v], [-pic_top / 2, zt + h - 2 * pic_v],
+            [-dt_wn / 2, zt]], x_rear, x_nose);
+        // rowki co 10 mm (z tyłu płaska podkładka pod śrubę)
+        for (x = [x_rb + 10 : slot_pitch : x_nose - 4])
+            translate([x - pic_slot / 2, -pic_w, zt + h - pic_slot_d])
+                cube([pic_slot, 2 * pic_w, pic_slot_d + 1]);
+        // śruba z łbem stożkowym
+        translate([x_rb, 0, zt - dt_h - 1]) cylinder(d = bolt_d, h = 20);
+        translate([x_rb, 0, zt + h - 0.6 - (10.4 - bolt_d) / 2])
+            cylinder(d1 = bolt_d, d2 = 10.4, h = (10.4 - bolt_d) / 2 + eps);
+        translate([x_rb, 0, zt + h - 0.6]) cylinder(d = 10.4, h = 1);
+        // fazki końców (wsuwanie)
+        for (x = [x_rear, x_nose]) translate([x, 0, zt - dt_h])
+            rotate([0, 45, 0]) cube([1.4, 2 * dt_wb, 1.4], center = true);
+    }
+}
+
 // ---------------- makieta pistoletu (tylko podgląd) ----------------
 module pdp_slide() {
     ch = 4;
@@ -451,11 +499,11 @@ module pdp_slide() {
         [-slide_w / 2 + ch, slide_h], [slide_w / 2 - ch, slide_h],
         [slide_w / 2, slide_h - ch], [slide_w / 2, 0]], 0, slide_len);
     // lufa
-    translate([slide_len - 20, 0, 16.5]) rotate([0, 90, 0])
+    translate([slide_len - 20, 0, 12]) rotate([0, 90, 0])
         cylinder(d = 14.5, h = 22);
-    // celownik kolimatorowy (poglądowo)
-    translate([14, -13, slide_h]) cube([46, 26, 3]);
-    translate([16, -13, slide_h]) cube([8, 26, 26]);
+    // przyrządy: szczerbinka i muszka (celownik zdjęty z zamka)
+    translate([3, -11, slide_h]) cube([9, 22, sight_h]);
+    translate([slide_len - 14, -2, slide_h]) cube([7, 4, 4]);
 }
 module pdp_frame() {
     fw = frame_w;
@@ -517,6 +565,17 @@ module rail_gauge() {
     translate([-x_rr + 4, 0, 0]) to_bed_L() rail_gauge_half(false);
     translate([-x_rr + 4, 45, 0]) to_bed_R() rail_gauge_half(true);
 }
+// Sprawdzian przekroju: plaster obu połówek w X = 32 (ściany na pełną
+// wysokość). Nakładasz go z góry na zamek: sprawdzasz szerokość tunelu i
+// luz nad przyrządami (slide_h, sight_h).
+module section_gauge() {
+    linear_extrude(8) projection(cut = true)
+        rotate([0, 90, 0]) translate([-32, 0, 0])
+            intersection() {
+                union() { chassis_L(); chassis_R(); }
+                translate([20, -50, z_s0 - 0.5]) cube([25, 100, 100]);
+            }
+}
 module profile_gauge(right = true) {
     rotate([0, 0, print_rot]) linear_extrude(1.2) offset(delta = 0.01)
         projection() rotate([90, 0, 0])
@@ -528,6 +587,7 @@ if (part == "assembly") {
     color([0.85, 0.45, 0.1]) translate([0, explode, 0]) render() chassis_L();
     color([0.9, 0.55, 0.15]) translate([0, -explode, 0]) render() chassis_R();
     color([0.3, 0.32, 0.3]) translate([-explode, 0, 0]) render() stock();
+    color([0.22, 0.23, 0.22]) translate([-explode * 2, 0, explode]) render() top_rail();
     color([0.3, 0.32, 0.3]) translate([acc_x0, 0, z_blk0 - explode])
         mirror([0, 0, 1]) render() acc_rail();
     if (show_pistol) pistol();
@@ -537,6 +597,11 @@ if (part == "assembly") {
     rotate([0, 0, -print_rot]) to_bed_R() chassis_R();
 } else if (part == "stock") {
     translate([0, 0, stock_t / 2]) rotate([90, 0, 0]) stock();
+} else if (part == "top_rail") {
+    rotate([0, 0, print_rot]) translate([-(x_rear + x_nose) / 2, 0, -(z_top - dt_h)])
+        top_rail();
+} else if (part == "section_gauge") {
+    section_gauge();
 } else if (part == "acc_rail") {
     acc_rail();
 } else if (part == "rail_gauge") {
