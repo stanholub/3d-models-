@@ -168,23 +168,81 @@ poniżej linii podziału zamek/szkielet. Jeśli schodzi, zwiększ `floor_gap`.
 
 ## Krok 2: sprawdziany (płyta 1)
 
-1. **`sprawdzian_szyny`**: dwie „szczęki” z jednym otworem. Załóż je na
-   szynę pistoletu tak, żeby otwór trafił w rowek, przełóż śrubę M5 z
-   podkładką i dokręć. Skosy mają przylegać, szczęki nie mogą stykać się
-   pod szyną (ma zostać szczelina ok. 0,5 mm) ani opierać o szkielet nad
-   szyną. Za luźno: zmniejsz `rail_clr` o 0,05. Nie wchodzi: zwiększ
-   `rail_clr` albo `frame_clr`. Przy okazji sprawdzisz, czy łeb z
-   podkładką i nakrętka siedzą w gniazdach.
-2. **`sprawdzian_profilu`**: przyłóż do prawego boku pistoletu, otwory śrub
-   ryglujących na rowkach szyny. Sprawdź, czy wycięcie trafia w okno
-   wyrzutowe, okienko w zaczep rozkładania, płyta nie zasłania dźwigni, a
-   tylny koniec zostawia ok. 1,5 mm za ogonem szkieletu. Popraw parametry
-   i wygeneruj STL ponownie.
+**Pistolet rozładowany, magazynek wyjęty, komora sprawdzona.** Do
+sprawdzianu szyny potrzebujesz jednej śruby M5 × 50, podkładki M5 i
+nakrętki nyloc z zestawu.
+
+Wszystkie wymiary X liczysz **od tylnej ściany zamka** (zamek w przednim
+położeniu) w stronę lufy, a wysokości **od linii styku zamka ze
+szkieletem**.
+
+### Sprawdzian szyny (`sprawdzian_szyny`)
+
+To 12-milimetrowy plaster przedniego bloku chassis: lewa szczęka (okrągłe
+gniazdo na łeb i podkładkę) i prawa szczęka (sześciokątne gniazdo na
+nakrętkę).
+
+1. Wciśnij nakrętkę w sześciokątne gniazdo prawej szczęki.
+2. Przyłóż szczęki do szyny z obu stron, zahaczając skosy o krawędzie
+   szyny. Otwór ustaw na trzecim rowku licząc od wylotu (pasuje każdy
+   rowek, ale ten odpowiada pozycji w chassis).
+3. Przełóż śrubę z podkładką od lewej i dokręć 1–1,5 Nm.
+4. Oceń:
+
+| Co widzisz | Znaczy | Popraw |
+|---|---|---|
+| Szczęki trzymają szynę bez luzu, pod szyną jest **cienka szczelina** między szczękami (ok. 0,1 mm, jak kartka papieru) | dobrze | nic |
+| Szczęki stykają się ze sobą, a szyna nadal ma luz | szyna węższa niż norma | `rail_clr` mniej o 0,1 (np. 0,1) |
+| Szczęk nie da się założyć albo śruba nie wchodzi | szyna szersza | `rail_clr` więcej o 0,05–0,1 |
+| Szczęki odstają u góry, dociśnięte przez szkielet nad szyną | szkielet szerszy niż 31 mm | zmierz i wpisz `frame_w` |
+| Zamek ociera o górę szczęk przy przeładowaniu | szyna bliżej zamka niż 17,5 mm | patrz niżej |
+
+5. **Odległość szyny od zamka:** zmierz szczelinę `g` między górą szczęk a
+   spodem zamka (szczelinomierzem albo tylną częścią suwmiarki). Wpisz
+   `rail_drop = 16,5 + g`. Przy 1 mm szczeliny wychodzi 17,5, czyli
+   wartość domyślna. Jeśli zamek ociera, szczelina wynosi 0, więc ustaw
+   `rail_drop` na 16,5 i wydrukuj sprawdzian jeszcze raz.
+6. Sprawdź, czy łeb z podkładką chowa się w gnieździe, a nakrętka nie
+   kręci się w swoim.
+
+### Szablon boku (`sprawdzian_profilu`)
+
+Płaski obrys prawej połówki chassis w skali 1:1, z otworami w miejscach
+śrub i wycięciami w miejscach okna wyrzutowego i zaczepów rozkładania.
+Przykładasz go do **prawego** boku pistoletu.
+
+![](img/sprawdzian_profilu_jak_czytac.png)
+
+1. Połóż pistolet na lewym boku. Połóż szablon na prawym boku tak, żeby
+   głęboki blok z otworami był pod wylotem lufy. Jeśli kształt wygląda
+   odwrotnie, odwróć szablon na drugą stronę.
+2. **Ustaw szablon:** dwa otwory przy szynie (punkt 1 na rysunku) na
+   środku rowków 1 i 3 licząc od wylotu, a górny pas równolegle do linii
+   styku zamka ze szkieletem. Przyklej taśmą malarską.
+3. **Przód:** przednia krawędź szablonu ma się pokrywać z przednią ścianą
+   zamka (±2 mm). Jeśli nie, zmierz odległość od przedniej ściany zamka do
+   środka pierwszego rowka szyny i ustaw `slot_first` = ta odległość −
+   `dc_overhang` (domyślnie 12,7).
+4. Sprawdź punkty 2–6 z rysunku. Gdzie się nie zgadza, zmierz na
+   pistolecie i wpisz:
+
+| Punkt | Warunek | Parametr do poprawy |
+|---|---|---|
+| 2 | całe okno wyrzutowe przed uskokiem i nad niską krawędzią | `ej_x0` = tylna krawędź okna − 3; `ej_top` = wysokość dolnej krawędzi okna − 3 |
+| 3 | oba zaczepy rozkładania w okienku | `td_x0`, `td_x1` (przód/tył), `td_z0`, `td_z1` (dół/góra, ujemne pod linią styku) |
+| 4 | poduszka zwalniacza zamka za tylną krawędzią płyty | `win_x1` = przód poduszki + 3 |
+| 5 | koniec ogona szkieletu ok. 1,5 mm przed ścianą tylną | `bt_over` = o ile ogon wystaje za tylną ścianę zamka |
+| 6 | nad górną krawędzią pasa nie ma nic, co ma zostać odkryte | `z_top` (domyślnie 17,5) |
+
+Jeśli po poprawkach coś się zmieniło, wygeneruj sprawdziany jeszcze raz
+(płyta 1 to 1,5 h) i dopiero gdy pasują, drukuj połówki.
 
 ```sh
-# po poprawce wymiarów: nowe pliki do druku
-openscad -o chassis_lewa.stl  -D 'part="chassis_L"' -D rail_drop=18.2 pdp_pcc_chassis.scad
-openscad -o chassis_prawa.stl -D 'part="chassis_R"' -D rail_drop=18.2 pdp_pcc_chassis.scad
+# nowe sprawdziany i połówki po poprawkach (przykład)
+openscad -o sprawdzian_szyny.stl   -D 'part="rail_gauge"'    -D rail_drop=17.1 pdp_pcc_chassis.scad
+openscad -o sprawdzian_profilu.stl -D 'part="profile_gauge"' -D rail_drop=17.1 -D ej_x0=72 pdp_pcc_chassis.scad
+openscad -o chassis_lewa.stl  -D 'part="chassis_L"' -D rail_drop=17.1 -D ej_x0=72 pdp_pcc_chassis.scad
+openscad -o chassis_prawa.stl -D 'part="chassis_R"' -D rail_drop=17.1 -D ej_x0=72 pdp_pcc_chassis.scad
 ```
 
 ## Potrzebne elementy
