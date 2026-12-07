@@ -1,6 +1,6 @@
 // =====================================================================
 //  Chassis PCC (konwersja na karabinek) do Walther PDP Full Size 4,5"
-//  v1.2 - druk FDM bez podpór, OpenSCAD 2021.01+
+//  v1.3 - druk FDM bez podpór, OpenSCAD 2021.01+
 //  Wartości domyślne: PETG na Bambu Lab P2S (stół 256 x 256 mm).
 //
 //  Koncepcja (jak w fabrycznych zestawach typu "20/20"):
@@ -24,7 +24,9 @@
 //
 //  UWAGA: od v1.2 wymiary pistoletu są odczytane ze zdjęć egzemplarza
 //  z przyłożonym szablonem v1.1 i linijką (dokładność ok. +-1 mm), nie
-//  z suwmiarki. Przed drukiem połówek wydrukuj sprawdziany
+//  z suwmiarki. v1.3: poprawki z przymiarki szablonu v1.2 (odsłonięte
+//  obie dźwignie zwalniacza zamka, opora odsunięta za dłuższy ogon).
+//  Przed drukiem połówek wydrukuj sprawdziany
 //  (part = "rail_gauge", "profile_gauge", "profile_gauge_L").
 // =====================================================================
 
@@ -69,18 +71,21 @@ slot_pitch = 10.0;
 lock_slots = [0, 2];
 // Luz otworów śrub ryglujących wzdłuż X (otwory podłużne +-): śruba "znajduje" rowek szyny
 lock_play = 1.5;
-// Od tylnej płaszczyzny zamka do końca "ogona" szkieletu (beavertail)
-bt_over = 3;
+// Od tylnej płaszczyzny zamka do końca "ogona" szkieletu (beavertail).
+// v1.3: z przymiarki szablonu v1.2 ogon wchodził ok. 15 mm pod ścianę tylną.
+bt_over = 17;
 
 /* [ZMIERZ: położenia okien (X od tyłu zamka)] */
-// Początek lewej płyty na wysokości szkieletu (przed poduszką zwalniacza zamka: ok. X 40-70)
-win_x1 = 74;
+// Początek płyt na wysokości szkieletu (obie strony). Przed nim cała
+// dźwignia zwalniacza zamka jest odsłonięta (v1.3: przesunięte z 74 wg
+// oznaczeń na szablonie v1.2)
+win_x1 = 91;
 // Okno wyrzutowe łusek: tylna krawędź - 3 mm (zmierzone: okno X ok. 79-109)
 ej_x0 = 76;
 // Okno wyrzutowe łusek: przednia krawędź
 ej_x1 = 124;
 // Wysokość prawej ścianki pod oknem wyrzutowym (nad dolną krawędzią zamka)
-ej_top = 5;
+ej_top = 6;
 // O ile przed oknem (do tyłu) otworzyć prawą ściankę: łuska wylatuje,
 // gdy zamek jest już cofnięty o ok. 25-30 mm
 ej_back = 36;
@@ -95,8 +100,9 @@ td_z1 = -1;
 // Położenie spustu (tylko do wyliczenia długości kolby)
 trig_x = 75;
 
-// Prawa płyta usztywniająca pod obniżoną ścianką (zasłania prawą dźwignię
-// zwalniacza zamka; lewa zostaje dostępna): początek w X
+// Prawa płyta usztywniająca pod obniżoną ścianką. v1.3: domyślnie
+// wyłączona - zasłaniała prawą dźwignię zwalniacza zamka.
+rplate = false;
 rplate_x0 = 30;
 
 /* [Luzy] */
@@ -134,8 +140,9 @@ z_floor0 = -14.5;
 z_rb0 = -27;
 // Długość bloku tylnego (gniazdo kolby)
 rb_len = 30;
-// Zapas tunelu za zamkiem w pełnym odrzucie
-tun_margin = 7;
+// Zapas tunelu za zamkiem w pełnym odrzucie (v1.3: większy, bo długość
+// zamka ze zdjęć jest niepewna o kilka mm)
+tun_margin = 10;
 // Fazka krawędzi zewnętrznych
 edge_c = 1.2;
 
@@ -197,7 +204,7 @@ z_lock = z_rail + 3 - bolt_d / 2 + 0.2; // oś śrub ryglujących (w rowku)
 z_clamp = z_rail - 9;                   // oś śrub zacisku
 ych = (ys_in + yo) / 2;                 // oś prętów w grubości pasa
 x_ejc = ej_x0 - ej_back;               // początek obniżenia prawej ścianki
-rod_x1 = ej_x0 - 4;                     // przedni koniec prętów (lewa)
+rod_x1 = x_s1 - 6;                      // przedni koniec prętów (lewa)
 rod_x1r = x_ejc - 4;                    // przedni koniec prętów (prawa)
 tongue_t = stock_t;
 tng_x0 = x_tun - 4;                     // przód gniazda pióra
@@ -315,7 +322,7 @@ module half_solid(right = false) {
         xz(p_block(), clamp_gap / 2, yo);
         yz(rail_cavity(), x_rr - 1, x_nose + 1);
     }
-    if (right) xz(p_rplate(), yf_in, yo);
+    if (right && rplate) xz(p_rplate(), yf_in, yo);
 }
 
 // Bryła ograniczająca ze schodkową fazką krawędzi od strony stołu
@@ -323,7 +330,7 @@ module half_solid(right = false) {
 module outline_2d(right = false) {
     polygon(p_strip()); polygon(p_plate()); polygon(p_wall());
     polygon(p_block());
-    if (right) polygon(p_rplate());
+    if (right && rplate) polygon(p_rplate());
 }
 module envelope(right = false) {
     n = 4;

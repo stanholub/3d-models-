@@ -1,4 +1,4 @@
-# Chassis PCC do Walther PDP Full Size (v1.2, PETG / Bambu Lab P2S)
+# Chassis PCC do Walther PDP Full Size (v1.3, PETG / Bambu Lab P2S)
 
 Drukowana konwersja pistoletu na karabinek: chassis zaciskane na szynie
 Picatinny pod lufą, z kolbą stałą i szyną akcesoryjną. Model parametryczny
@@ -13,12 +13,13 @@ są przygotowane pod **PETG na Bambu Lab P2S** (stół 256 × 256 mm).
 |---|---|
 | ![](img/zlozenie_bok.png) | ![](img/rozstrzelone.png) |
 
-> **Stan projektu: v1.2, wymiary ze zdjęć egzemplarza.** Szablon v1.1
-> przyłożony do pistoletu pokazał, że pierwsze szacunki były złe (zamek
-> krótszy, ogon szkieletu krótszy, szyna wyżej i bliżej wylotu). v1.2
-> ma wymiary odczytane ze zdjęć z szablonem i linijką, z dokładnością ok.
-> ±1 mm. Śruby ryglujące mają otwory podłużne, które ten błąd pokrywają.
-> **Najpierw wydrukuj sprawdziany v1.2 (płyta 1)** i przyłóż je do
+> **Stan projektu: v1.3, wymiary ze zdjęć egzemplarza.** v1.2 miało
+> wymiary odczytane ze zdjęć szablonu v1.1 z linijką (ok. ±1 mm). v1.3
+> poprawia to, co pokazała przymiarka lewego szablonu v1.2: obie dźwignie
+> zwalniacza zamka są teraz odsłonięte, a ściana tylna odsunięta za
+> dłuższy ogon szkieletu. Śruby ryglujące mają otwory podłużne, które
+> pokrywają niepewność położenia rowków.
+> **Najpierw wydrukuj sprawdziany v1.3 (płyta 1 i 1b)** i przyłóż je do
 > pistoletu. Dopiero gdy pasują, drukuj połówki.
 
 ## Jak to działa
@@ -30,13 +31,16 @@ są przygotowane pod **PETG na Bambu Lab P2S** (stół 256 × 256 mm).
 - **Zamek zostaje odkryty od góry.** Kolimator i przyrządy zostają na
   zamku. Przeładowujesz za **przednie nacięcia zamka** (są odkryte z obu
   stron) albo za górną część zamka. Przy strzale zamek cofa się w tunel
-  za pistoletem (zapas 7 mm za pełnym odrzutem).
-- **Prawa ścianka jest obniżona do 5 mm nad linią zamka na całej długości
+  za pistoletem (zapas 10 mm za pełnym odrzutem).
+- **Prawa ścianka jest obniżona do 6 mm nad linią zamka na całej długości
   od 36 mm za oknem wyrzutowym do wylotu.** Łuska wylatuje, gdy zamek jest
   już cofnięty o ok. 25–30 mm, więc okno musi być otwarte także tam, gdzie
-  jest wtedy. Pod obniżoną ścianką prawą połówkę usztywnia **prawa płyta**,
-  która zasłania prawą dźwignię zwalniacza zamka. Lewa dźwignia (pod
-  kciukiem) zostaje odkryta.
+  jest wtedy.
+- **Obie dźwignie zwalniacza zamka są odsłonięte.** Płyty na wysokości
+  szkieletu zaczynają się dopiero przed dźwigniami (X = 91). Między
+  spustem a tunelem prawa połówka to tylko listwa 4,5 × 11 mm nad linią
+  zamka: łączy blok przedni z tylnym dla wygody montażu. Sztywność daje
+  lewa połówka z prętami, skręcona z prawą z przodu (zacisk) i z tyłu.
 - **Śruby ryglujące mają otwory podłużne (±1,5 mm wzdłuż szyny)**: śruba
   sama trafia w rowek szyny, nawet jeśli położenie rowków jest trochę inne
   niż w modelu. Odrzut przenosi też opora za ogonem szkieletu.
@@ -44,8 +48,9 @@ są przygotowane pod **PETG na Bambu Lab P2S** (stół 256 × 256 mm).
   rozkładania domyślnie nie ma (`td_window`), bo osłabiały prawą połówkę.
 - **Kolba** ma pióro, które wchodzi między połówki i jest ściśnięte 4
   śrubami M5. Długość kolby (spust–stopka) to domyślnie 340 mm.
-- **4 pręty gwintowane M5** wklejone w pasy wzdłuż zamka (w prawej połówce
-  krótsze, kończą się przed obniżeniem). W PETG są **obowiązkowe**: pasy
+- **4 pręty gwintowane M5** wklejone w pasy wzdłuż zamka (w lewej
+  połówce długie, do przodu okna wyrzutowego; w prawej krótsze, kończą się
+  przed obniżeniem). W PETG są **obowiązkowe**: pasy
   11 × 16 mm z samego tworzywa uginałyby się pod naciskiem policzka.
 - **Szyna akcesoryjna** (Picatinny, 4 rowki) przykręcana od spodu, na
   chwyt przedni, ogranicznik dłoni albo latarkę.
@@ -54,7 +59,25 @@ są przygotowane pod **PETG na Bambu Lab P2S** (stół 256 × 256 mm).
 |---|---|
 | ![](img/przekroj_zacisku.png) | ![](img/zamek_w_odrzucie.png) |
 
-## Co zmieniłem po przymiarce szablonu (v1.2)
+## Co zmieniłem po przymiarce szablonu v1.2 (v1.3)
+
+Lewy szablon v1.2 pasował poza dwoma miejscami, które zaznaczyłeś
+markerem, a prawy zasłaniał prawą dźwignię zwalniacza zamka:
+
+| Zmiana | v1.2 | v1.3 | Skąd |
+|---|---|---|---|
+| Początek płyt na wysokości szkieletu `win_x1` (obie strony) | 74 | **91** | zaczernione tylne naroże płyty: zasłaniało przód dźwigni zwalniacza |
+| Prawa płyta usztywniająca (`rplate`) | X 30–80 | **usunięta** | zasłaniała prawą dźwignię zwalniacza |
+| Ogon szkieletu za zamkiem `bt_over` | 3 | **17** | ściana tylna wchodziła ok. 15 mm na ogon (obszar z krzyżykiem) |
+| Zapas tunelu `tun_margin` | 7 | **10** | długość zamka ze zdjęć jest niepewna o kilka mm |
+| Lewe pręty kończą się w X | 72 | **118** | lewy pas ma pełną wysokość do X 124, a lewa połówka niesie teraz całe obciążenie |
+| Wysokość listwy pod wyrzutem `ej_top` | 5 | **6** | trochę więcej materiału w prawej listwie (dolna krawędź okna jest ok. 9 mm) |
+
+Cały pistolet ma więc ok. 203 mm (zamek 186 + ogon 17), a chassis
+281 mm. Położenia rowków i `rail_drop` się nie zmieniły (linijka przy
+wylocie potwierdza 15 mm).
+
+## Co zmieniłem po przymiarce szablonu v1.1 (v1.2)
 
 Na zdjęciach szablon v1.1 wystawał ok. 13 mm przed wylot, okienko
 zaczepów wypadało na napisie „MADE IN GERMANY”, a płyta zasłaniała
@@ -79,7 +102,7 @@ Do tego zmiany konstrukcji:
 | Zmiana | Po co |
 |---|---|
 | Prawa ścianka obniżona już od X = 40 (36 mm za oknem wyrzutowym), a nie od tylnej krawędzi okna | v1.1 zasłaniało łuskę wylatującą przy cofniętym zamku: groźba zacięć typu „komin” |
-| Prawa płyta usztywniająca pod obniżoną ścianką (X 30–80) | odzyskuje sztywność prawej połówki; zasłania prawą dźwignię zwalniacza |
+| Prawa płyta usztywniająca pod obniżoną ścianką (X 30–80) | odzyskuje sztywność prawej połówki; zasłania prawą dźwignię zwalniacza (w v1.3 usunięta) |
 | Otwory śrub ryglujących podłużne ±1,5 mm | położenie rowków ze zdjęć ma ok. ±1 mm niepewności |
 | Blok zacisku do czoła zamka, gniazdo szyny otwarte z przodu, 2 śruby zacisku zamiast 4 | szkielet kończy się równo z zamkiem, nie ma miejsca na nos przed nim |
 | Szyna akcesoryjna: `acc_x0` 140, śruby w X 147 i 177 | nowe położenie śrub zacisku |
@@ -112,19 +135,19 @@ przednim była szczelina 1 × 2,4 mm na wylot.
 | Plik | Co to | Na stole | PETG* |
 |---|---|---|---|
 | `sprawdzian_szyny.stl` | przedni blok zacisku (obie połówki) z otworami ryglującymi | 57 × 109 mm | 38 g** |
-| `sprawdzian_profilu.stl` | płaski szablon prawego boku 1,2 mm | 215 × 229 mm (po przekątnej) | 12 g |
-| `sprawdzian_profilu_lewy.stl` | płaski szablon lewego boku 1,2 mm | 215 × 229 mm (po przekątnej) | 12 g |
-| `chassis_lewa.stl` | lewa połówka (gniazda łbów + podkładek) | 229 × 215 mm (po przekątnej) | 105 g |
-| `chassis_prawa.stl` | prawa połówka (gniazda nakrętek, okno wyrzutowe) | 229 × 215 mm (po przekątnej) | 102 g |
-| `kolba.stl` | kolba szkieletowa | 199 × 110 mm | 103 g |
+| `sprawdzian_profilu.stl` | płaski szablon prawego boku 1,2 mm | 217 × 231 mm (po przekątnej) | 10 g |
+| `sprawdzian_profilu_lewy.stl` | płaski szablon lewego boku 1,2 mm | 217 × 231 mm (po przekątnej) | 12 g |
+| `chassis_lewa.stl` | lewa połówka (gniazda łbów + podkładek) | 231 × 217 mm (po przekątnej) | 101 g |
+| `chassis_prawa.stl` | prawa połówka (gniazda nakrętek, okno wyrzutowe) | 231 × 217 mm (po przekątnej) | 94 g |
+| `kolba.stl` | kolba szkieletowa | 196 × 110 mm | 102 g |
 | `szyna_akcesoryjna.stl` | szyna Picatinny pod blok przedni | 44 × 21 mm | 6 g |
 
 \* Policzone w slicerze (PrusaSlicer, ustawienia jak niżej). Razem ok.
-**380 g PETG**, czyli wystarczy jedna szpula 1 kg z dużym zapasem.
+**365 g PETG**, czyli wystarczy jedna szpula 1 kg z dużym zapasem.
 \*\* Sprawdzian szyny drukuj z 3 ścianami i 15% wypełnienia (ok. 2,3 h);
 z ustawieniami chassis zużyłby 60 g i 4 h.
 
-Połówki chassis mają 278 mm długości i leżą **po przekątnej stołu**, już
+Połówki chassis mają 281 mm długości i leżą **po przekątnej stołu**, już
 obrócone w pliku. Bambu Studio zachowa ten obrót, tylko wyśrodkuje część.
 
 ## Druk na Bambu Lab P2S w PETG
@@ -182,8 +205,8 @@ pracują. Większe wypełnienie dodaje głównie masę.
 Wszystkie pliki pocięte w PrusaSlicer 2.7 na stole 256 × 256 mm z
 ustawieniami jak wyżej: mieszczą się, tną się bez błędów i bez ostrzeżeń
 o wiszących fragmentach. Dokładny czas pokaże Bambu Studio. PrusaSlicer
-z prędkościami zbliżonymi do P2S liczył ok. 5,3 h na każdą połówkę, 4 h
-na kolbę i 3,5 h na sprawdziany, czyli łącznie ok. 18 h. Na P2S będzie
+z prędkościami zbliżonymi do P2S liczył ok. 5 h na każdą połówkę, 3,8 h
+na kolbę i 3 h na sprawdziany, czyli łącznie ok. 17 h. Na P2S będzie
 raczej krócej.
 
 ## Krok 1: zmierz pistolet (jeśli sprawdziany nie pasują)
@@ -204,17 +227,16 @@ Współrzędna X liczy się od tylnej płaszczyzny zamka w stronę lufy.
 | `rail_len` | 52 | długość szyny licząc od jej czoła |
 | `slot_first` | 11 | od czoła szyny do środka pierwszego rowka |
 | `lock_play` | 1,5 | luz otworów ryglujących wzdłuż szyny (na stronę) |
-| `bt_over` | 3 | o ile ogon szkieletu (beavertail) wystaje za tył zamka |
-| `win_x1` | 74 | X, od którego zaczyna się lewa płyta (przed poduszką zwalniacza zamka) |
+| `bt_over` | 17 | o ile ogon szkieletu (beavertail) wystaje za tył zamka |
+| `win_x1` | 91 | X, od którego zaczynają się płyty (przed dźwigniami zwalniacza zamka) |
 | `ej_x0` | 76 | tylna krawędź okna wyrzutowego − 3 |
 | `ej_back` | 36 | o ile za oknem zaczyna się obniżenie prawej ścianki |
-| `ej_top` | 5 | ile ścianki może zostać pod oknem wyrzutowym (dolna krawędź okna nad dolną krawędzią zamka, minus 3 mm) |
-| `rplate_x0` | 30 | początek prawej płyty usztywniającej |
+| `ej_top` | 6 | ile ścianki może zostać pod oknem wyrzutowym (dolna krawędź okna nad dolną krawędzią zamka, minus 3 mm) |
+| `rplate` | false | prawa płyta usztywniająca (zasłania prawą dźwignię zwalniacza; `rplate_x0` = 30) |
 | `td_window` | false | okienka na zaczepy rozkładania (`td_x0`…`td_z1`: 88, 106, −12, −1) |
 | `trig_x` | 75 | X spustu (tylko do długości kolby) |
 
-Pistolet ze zdjęć ma ok. 189 mm długości (zamek 186), wyraźnie mniej, niż
-zakładałem w v1.1. Model używa teraz wymiarów zmierzonych, więc wersja
+Pistolet ze zdjęć ma ok. 203 mm długości (zamek 186, ogon 17). Model używa teraz wymiarów zmierzonych, więc wersja
 lufy nie ma znaczenia.
 
 ## Krok 2: sprawdziany (płyta 1)
@@ -267,8 +289,9 @@ cofającym się zamkiem (zapas 2,5 mm). Pomyłka o 2 mm i zamek ociera.
 Płaski obrys prawej połówki chassis w skali 1:1, z otworami w miejscach
 śrub i obniżeniem pod wyrzut łusek. Przykładasz go do **prawego** boku
 pistoletu. `sprawdzian_profilu_lewy` przykładasz tak samo do lewego boku
-(odwrócony na drugą stronę); na nim sprawdzasz przede wszystkim, czy
-poduszka zwalniacza zamka jest odkryta.
+(odwrócony na drugą stronę). Na obu sprawdzasz przede wszystkim, czy
+dźwignia zwalniacza zamka jest cała odkryta i czy ogon szkieletu mieści
+się przed ścianą tylną.
 
 ![](img/sprawdzian_profilu_jak_czytac.png)
 
@@ -287,8 +310,7 @@ poduszka zwalniacza zamka jest odkryta.
 | 1 | w podłużnych otworach widać rowki 1 i 3 szyny | `slot_first` (dokładniej sprawdzisz sprawdzianem szyny) |
 | 2 | uskok ok. 36 mm za tylną krawędzią okna wyrzutowego, dolna krawędź okna nad niską krawędzią | `ej_x0` = tylna krawędź okna − 3; `ej_top` = wysokość dolnej krawędzi okna − 3 |
 | 3 | przód szablonu równo z czołem zamka i szkieletu | `slide_len`, `dc_overhang` |
-| 4 | prawa płyta nie dotyka prawej dźwigni zwalniacza | `ctrl_w` |
-| 4 (lewy szablon) | poduszka zwalniacza zamka za tylną krawędzią lewej płyty | `win_x1` = przód poduszki + 3 |
+| 4 | cała dźwignia zwalniacza (z obu stron) za tylną krawędzią płyty, z ok. 2 mm zapasu | `win_x1` = przód dźwigni + 2 |
 | 5 | koniec ogona szkieletu ok. 1,5 mm przed ścianą tylną | `bt_over` = o ile ogon wystaje za tylną ścianę zamka |
 | 6 | nad górną krawędzią pasa nie ma nic, co ma zostać odkryte | `z_top` (domyślnie 17,5) |
 
@@ -311,14 +333,14 @@ openscad -o chassis_prawa.stl -D 'part="chassis_R"' -D rail_drop=15.6 -D slot_fi
 | 9 | **podkładka M5 DIN 125** (10 × 1 mm) | pod łby, w gniazdach lewej połówki |
 | 9 | nakrętka **M5 samokontrująca** (nyloc, DIN 985) | w gniazdach prawej połówki |
 | 2 | śruba imbusowa **M5 × 12** + zwykła nakrętka M5 | szyna akcesoryjna |
-| 2 + 2 | **pręt gwintowany M5: 2 × 160 mm (lewa) i 2 × 125 mm (prawa)** (z pręta 1 m) | zbrojenie pasów |
+| 2 + 2 | **pręt gwintowany M5: 2 × 210 mm (lewa) i 2 × 125 mm (prawa)** (z pręta 1 m) | zbrojenie pasów |
 | — | żywica epoksydowa dwuskładnikowa (np. 5-minutowa) | wklejenie prętów |
 | — | guma samoprzylepna 1–2 mm | podkładka między ogonem szkieletu a oporą |
 
 ## Montaż
 
 1. **Pręty:** wstrzyknij żywicę w cztery kanały od tyłu połówek i wkręć
-   pręty do oporu (kanał kończy się przed oknem wyrzutowym). Mają być
+   pręty do oporu (lewe kanały mają 213 mm, prawe 131 mm). Mają być
    zlicowane z tylną ścianą. Zostaw do pełnego utwardzenia.
 2. **Szyna akcesoryjna:** włóż dwie nakrętki M5 w gniazda na płaszczyźnie
    podziału jednej z połówek (pod blokiem przednim).
@@ -412,7 +434,8 @@ openscad -o kolba.stl -D 'part="stock"' -D lop=320 pdp_pcc_chassis.scad
 - Wymiary PDP są odczytane ze zdjęć, nie z suwmiarki (ok. ±1 mm).
 - Pistolet jest przykręcony 9 śrubami, nie ma szybkiego zatrzasku. Do
   rozbierania pistoletu trzeba go wykręcić.
-- Prawa dźwignia zwalniacza zamka jest zasłonięta (lewa działa).
+- Prawa połówka między spustem a tunelem to cienka listwa. Nie trzymaj
+  broni za prawą połówkę rozkręconej; po skręceniu niesie ją lewa.
 - Kolba jest stała, wąska (24 mm) i bez regulacji. Nie ma składania ani
   poduszki policzkowej.
 - Nie ma górnej szyny ani rączki przeładowania. Tylne nacięcia zamka
