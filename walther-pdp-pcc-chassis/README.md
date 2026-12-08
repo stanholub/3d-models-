@@ -1,8 +1,9 @@
-# Chassis PCC do Walther PDP Full Size (v2.0, PETG / Bambu Lab P2S)
+# Chassis PCC do Walther PDP Full Size (v2.1, PETG / Bambu Lab P2S)
 
 Drukowana konwersja pistoletu na karabinek: zamknięta skrzynka wokół
 zamka, zaciskana na szynie Picatinny pod lufą, z szyną górną pod
-celownik, kolbą stałą i szyną akcesoryjną. Model parametryczny w
+celownik, rączką przeładowania po lewej, kolbą stałą i szyną
+akcesoryjną. Model parametryczny w
 OpenSCAD, **wszystkie części drukują się bez podpór**. Pliki STL w `stl/`
 są przygotowane pod **PETG na Bambu Lab P2S** (stół 256 × 256 mm).
 
@@ -14,7 +15,11 @@ są przygotowane pod **PETG na Bambu Lab P2S** (stół 256 × 256 mm).
 |---|---|
 | ![](img/zlozenie_bok.png) | ![](img/rozstrzelone.png) |
 
-> **Stan projektu: v2.0 (skrzynka).** v1.3 z wydruku miało dwa problemy:
+> **Stan projektu: v2.1 (skrzynka + rączka przeładowania).** v2.1 dodaje
+> do v2.0 niewspółbieżną rączkę przeładowania z lewej strony (gałka
+> pod kciuk ręki podtrzymującej). Reszta skrzynki jest jak w v2.0.
+>
+> v1.3 z wydruku miało dwa problemy:
 > płyta zasłaniała zaczepy rozkładania, a prawa połówka była cienką
 > listwą, która się uginała. v2.0 to nowa konstrukcja: ściany na pełną
 > wysokość, strop nad zamkiem i szyna górna spinająca obie połówki.
@@ -38,9 +43,16 @@ są przygotowane pod **PETG na Bambu Lab P2S** (stół 256 × 256 mm).
 - **Celownik przenosisz z zamka na szynę górną.** Pod stropem jest
   miejsce na zamek z fabrycznymi przyrządami (szczerbinka do 7 mm) i 2,5 mm
   luzu.
+- **Rączka przeładowania (lewa, niewspółbieżna):** suwak chodzi w rowku
+  po wewnętrznej stronie lewej ściany, a z przodu ma widełki, które stoją
+  tuż przed czołem zamka, po bokach lufy. Odciągasz gałkę: widełki pchają
+  zamek do tyłu za jego czoło. Puszczasz: sprężyna zamka odpycha zamek i
+  widełki z powrotem do przodu. Przy strzale zamek odchodzi od widełek do
+  tyłu, a gałka stoi w miejscu. Działa też blokowanie zamka w tylnym
+  położeniu: odciągnij do oporu i wciśnij zwalniacz do góry.
 - **Okna:**
-  - do przeładowania, z obu stron (X −57…25): chwytasz tylne nacięcia
-    zamka kciukiem i palcem wskazującym przez oba okna i ciągniesz do tyłu,
+  - do przeładowania, z obu stron (X −57…25): zapasowo, gdyby rączka była
+    zdjęta; chwytasz tylne nacięcia zamka przez oba okna,
   - wyrzutowe, z prawej (X 40…128): łuska wylatuje, gdy zamek jest już
     cofnięty o ok. 25–30 mm, więc okno zaczyna się 36 mm za oknem w zamku,
   - nad spustem, z obu stron (do X 106): **dźwignie zwalniacza zamka i
@@ -65,6 +77,28 @@ są przygotowane pod **PETG na Bambu Lab P2S** (stół 256 × 256 mm).
 | Zamek w pełnym odrzucie (części rozsunięte) | Szyna górna do druku |
 |---|---|
 | ![](img/zamek_w_odrzucie.png) | ![](img/druk_szyna_gorna.png) |
+
+| Rączka z przodu (zamek zamknięty) | Rączka odciągnięta (zamek w tyle) |
+|---|---|
+| ![](img/raczka_z_przodu.png) | ![](img/raczka_odciagnieta.png) |
+
+| Widełki przed czołem zamka (od przodu) | Przekrój przez widełki (X = 189) |
+|---|---|
+| ![](img/raczka_widelki.png) | ![](img/przekroj_raczki.png) |
+
+## Co dodałem w v2.1 (rączka przeładowania)
+
+Przeładowanie przez okna w v2.0 było niewygodne: ściany mają 11 mm,
+zamka widać ok. 17 mm, a sprężyna jest twarda. Dlatego v2.1 ma rączkę.
+
+| Element | Jak |
+|---|---|
+| Daszek | ściany i strop obu połówek przedłużone o 10 mm przed czoło zamka (`hood_len`); górny przedni narożnik ścięty, połówki nadal mieszczą się po przekątnej stołu |
+| Suwak (`raczka_suwak.stl`) | listwa 5,5 × 9,5 mm w rowku lewej ściany (6 mm głęboki, Z 22…32) + widełki 6 mm przed czołem zamka; z prawej strony widełki mają występ w płytkim rowku prawej ściany, więc się nie przekoszą |
+| Widełki | wycięcie w kształcie U wokół lufy (promień 10,5 mm od osi, otwarte od dołu); pchają zamek dwoma pasami po bokach lufy (szer. ok. 4 mm, Z 2,5…23). W spoczynku stoją 0,5 mm przed czołem |
+| Gałka (`raczka_galka.stl`) | ⌀ 18 mm, z występem, który wchodzi w szczelinę w lewej ścianie i dociska się do suwaka śrubą M5 × 16; przód szczeliny jest ogranicznikiem |
+| Skok | 58 mm (zamek cofa się 55 mm, więc oporem jest zawsze zatrzymanie zamka w pistolecie) |
+| Rozbieranie | odkręcasz gałkę (1 śruba), suwak wysuwasz do przodu z rowków, potem zamek zdejmujesz jak w v2.0 |
 
 ## Co zmieniłem w v2.0 (skrzynka)
 
@@ -93,13 +127,18 @@ są takie jak w v1.3, która pasowała na szablonach.
 | `szyna_gorna.stl` | szyna górna Picatinny z jaskółczym ogonem, 281 mm | 214 × 214 mm (po przekątnej) | 61 g |
 | `kolba.stl` | kolba szkieletowa | 196 × 110 mm | 105 g |
 | `szyna_akcesoryjna.stl` | szyna Picatinny pod blok przedni | 44 × 21 mm | 6 g |
+| `raczka_suwak.stl` | suwak rączki z widełkami (stoi widełkami na stole) | 29 × 41 mm, 52 mm wysokości | 7 g*** |
+| `raczka_galka.stl` | gałka rączki (występem do góry) | ⌀ 18 mm | 4 g*** |
 
 \* Policzone w slicerze (PrusaSlicer, ustawienia jak niżej). Jeden
-komplet (połówki, szyny, kolba) to ok. **540 g PETG**; sprawdziany
+komplet (połówki, szyny, kolba, rączka) to ok. **550 g PETG**; sprawdziany
 dodatkowo ok. 85 g. Ze szpuli 1 kg wyjdzie jeden komplet ze sprawdzianami,
 z 2 kg trzy komplety.
 \*\* Sprawdzian szyny drukuj z 3 ścianami i 15% wypełnienia (ok. 2,3 h).
 Ten sam blok był w v1.3, więc jeśli już go masz, nie drukuj ponownie.
+\*\*\* Suwak i gałkę drukuj **ze 100% wypełnienia** (są małe, a suwak
+przenosi całą siłę sprężyny zamka). Wydrukuj od razu 2–3 suwaki na
+zapas, widełki to część eksploatacyjna (patrz Ograniczenia).
 
 Połówki chassis mają 281 × 76 mm i leżą **po przekątnej stołu**, już
 obrócone w pliku: zajmują 249 × 249 mm, czyli zostaje ok. 3 mm od krawędzi
@@ -118,6 +157,7 @@ Szyna górna też leży po przekątnej, jaskółczym ogonem na stole.
 | 3 | `chassis_prawa` | sama, po przekątnej, bez brimu; ok. 7,5 h |
 | 4 | `szyna_gorna` + `szyna_akcesoryjna` | ok. 3 h |
 | 5 | `kolba` | 4 ściany i 25% wypełnienia; ok. 4 h |
+| 6 | `raczka_suwak` (2–3 szt.) + `raczka_galka` | **100% wypełnienia**; ok. 0,7 h na suwak, 0,5 h na gałkę |
 
 ### Ustawienia Bambu Studio
 
@@ -162,7 +202,8 @@ Wszystkie pliki pocięte w PrusaSlicer 2.7 na stole 256 × 256 mm z
 ustawieniami jak wyżej: mieszczą się, tną się bez błędów i bez ostrzeżeń
 o wiszących fragmentach. Dokładny czas pokaże Bambu Studio. PrusaSlicer
 z prędkościami zbliżonymi do P2S liczył ok. 8 h na lewą połówkę, 7,5 h na
-prawą, 3 h na szynę górną i 4 h na kolbę, czyli ok. 23 h na komplet. Na P2S będzie
+prawą, 3 h na szynę górną, 4 h na kolbę i ok. 1,2 h na rączkę, czyli
+ok. 24 h na komplet. Na P2S będzie
 raczej krócej.
 
 ## Krok 1: zmierz pistolet (jeśli sprawdziany nie pasują)
@@ -291,7 +332,7 @@ przed ścianą tylną.
 |---|---|---|
 | 1 | w podłużnych otworach widać rowki 1 i 3 szyny | `slot_first` (dokładniej sprawdzisz sprawdzianem szyny) |
 | 2 | okno wyrzutowe chassis zaczyna się ok. 36 mm za oknem w zamku, jego dolna krawędź jest niżej niż dolna krawędź okna w zamku | `ej_x0` = tylna krawędź okna w zamku − 3; `win_z0` |
-| 3 | przód szablonu równo z czołem zamka i szkieletu | `slide_len`, `dc_overhang` |
+| 3 | przód dolnego bloku szablonu równo z czołem szkieletu; daszek nad nim wystaje 10 mm przed czoło zamka | `slide_len`, `dc_overhang` |
 | 4 | cała dźwignia zwalniacza i cały zaczep rozkładania (z obu stron) za tylną krawędzią płyty, z ok. 3 mm zapasu | `win_x1` = przód zaczepu + 3 |
 | 4b | tylne nacięcia zamka widać w oknie do przeładowania | `chg_x1` = przód nacięć |
 | 5 | koniec ogona szkieletu ok. 1,5 mm przed ścianą tylną | `bt_over` = o ile ogon wystaje za tylną ścianę zamka |
@@ -316,12 +357,15 @@ openscad -o szyna_gorna.stl   -D 'part="top_rail"'  -D sight_h=6 pdp_pcc_chassis
 | 9 | 27 | śruba imbusowa **M5 × 50** (DIN 912 / ISO 4762), stal 8.8 lub nierdzewna A2 | skręcenie połówek: 2 ryglujące w rowkach szyny, 2 zacisku, 1 w podłodze tunelu, 4 kolby |
 | 9 | 27 | **podkładka M5 DIN 125** (10 × 1 mm) | pod łby, w gniazdach lewej połówki |
 | 10 | 30 | nakrętka **M5 samokontrująca** (nyloc, DIN 985) | 9 w gniazdach prawej połówki + 1 pod szynę górną |
+| 1 | 3 (+ zapas) | śruba imbusowa **M5 × 16** (DIN 912) | gałka rączki przeładowania |
 | 1 | 3 | śruba **M5 × 25 z łbem stożkowym** (DIN 7991 / ISO 10642) | szyna górna |
 | 2 + 2 | 6 + 6 | śruba imbusowa **M5 × 12** + zwykła nakrętka M5 | szyna akcesoryjna |
+| 1 | 3 (+ zapas) | **zwykła nakrętka M5** (DIN 934, 4 mm) | w suwaku rączki (nyloc się nie zmieści) |
+| — | — | klej do gwintów średni (niebieski, np. Loctite 243) | śruba gałki |
 | 2 × 270 mm | 2 m pręta | **pręt gwintowany M5** (z pręta 1 m wychodzą 3 odcinki) | pręty w narożnikach stropu |
 | — | — | żywica epoksydowa dwuskładnikowa (np. 5-minutowa), ok. 5 ml na komplet | wklejenie prętów |
 | — | — | guma samoprzylepna 1–2 mm, kawałek 15 × 25 mm | podkładka między ogonem szkieletu a oporą |
-| ok. 540 g | ok. 1,6 kg | PETG | połówki, szyny, kolba |
+| ok. 550 g | ok. 1,7 kg | PETG | połówki, szyny, kolba, rączka (+ zapasowe suwaki) |
 
 Śruby, podkładki i nakrętki najtaniej kupić w opakowaniach po 50 albo 100
 sztuk. Dodatkowo przyda się klucz imbusowy 4 mm (M5 DIN 912), 3 mm (łeb
@@ -357,13 +401,22 @@ pilnik do prętów.
 8. Przykręć szynę akcesoryjną od spodu śrubami M5 × 12.
 9. Podklej oporę za ogonem szkieletu gumą tak, żeby lekko dotykała ogona.
 10. Załóż celownik na szynę górną i wyzeruj go od nowa.
-11. **Po 24 godzinach dokręć śruby jeszcze raz.** PETG osiada pod
+11. **Rączka przeładowania:** wciśnij zwykłą nakrętkę M5 w gniazdo
+    sześciokątne od wewnętrznej strony suwaka (kropla kleju CA, żeby nie
+    wypadła). Wsuń suwak od przodu w daszek: listwa w rowek lewej ściany,
+    występ widełek w rowek prawej. Przesuń go, aż nakrętka będzie widoczna
+    w szczelinie lewej ściany. Włóż gałkę występem w szczelinę i przykręć
+    śrubą M5 × 16 z kroplą kleju do gwintów, do oporu (występ dociska się
+    do suwaka, nie do ściany).
+12. **Po 24 godzinach dokręć śruby jeszcze raz.** PETG osiada pod
     naciskiem, nakrętki nyloc nie odkręcą się, ale docisk spada.
 
-**Rozbieranie pistoletu w chassis:** zaczepy rozkładania są odsłonięte, a
-skrzynka jest otwarta z przodu, więc zamek zdejmujesz do przodu bez
-rozkręcania chassis (jak zwykle: rozładowany, zamek lekko cofnięty,
-zaczepy w dół, spust, zamek do przodu).
+**Rozbieranie pistoletu w chassis:** odkręć gałkę i wysuń suwak rączki do
+przodu. Zaczepy rozkładania są odsłonięte, a skrzynka jest otwarta z
+przodu, więc zamek zdejmujesz do przodu bez rozkręcania chassis (jak
+zwykle: rozładowany, zamek lekko cofnięty, zaczepy w dół, spust, zamek do
+przodu). Składanie w odwrotnej kolejności; suwak wsuwasz dopiero, gdy
+zamek jest na miejscu.
 
 ## Kontrola przed strzelaniem
 
@@ -373,8 +426,15 @@ Wszystko na **rozładowanej** broni:
   strop (szczerbinka!), podłogę tunelu i blok przedni. Zatrzymuje się na zwalniaczu i wraca po zwolnieniu.
 - Spust, zwalniacz zamka, zatrzask magazynka i zaczepy rozkładania
   działają, magazynek wypada swobodnie.
-- Przeładowanie przez okna: chwyć tylne nacięcia zamka przez oba okna i
-  odciągnij zamek do oporu.
+- **Rączka:** odciągnij gałkę do oporu: zamek cofa się do końca i
+  zatrzymuje na zwalniaczu (po wciśnięciu go do góry). Puść gałkę przy
+  zamkniętym zamku: wraca z zamkiem do przodu sama, bez zacinania. W
+  spoczynku gałka jest na przodzie szczeliny.
+- Popatrz od przodu: **przez wycięcie widełek widać całe czoło lufy**, a
+  widełki nie są pęknięte ani nadtopione.
+- Nabojami szkolnymi: odciągnij gałkę i puść ją (nie odprowadzaj ręką).
+  Zamek ma wejść do końca w położenie przednie razem z widełkami. Jeśli
+  zatrzymuje się kilka mm przed końcem, napisz mi (luz rowków `cg_clr`).
 - Nic nie zasłania okna wyrzutowego ani miejsca za nim (sprawdź wyrzut
   nabojami szkolnymi: odciągnij zamek energicznie, nabój ma wylecieć w
   prawo przez okno wyrzutowe, nie odbijając się od stropu z powrotem do
@@ -400,6 +460,10 @@ Sprawdziłem skryptami (na makiecie pistoletu z tych samych parametrów):
 
 - **Kolizje:** chassis, szyna górna i kolba nie przecinają się z makietą
   pistoletu (z przyrządami) ani przy zamku z przodu, ani w pełnym odrzucie.
+  Suwak rączki z gałką nie przecina się z połówkami, szyną górną ani
+  pistoletem w obu skrajnych położeniach, przy wysuwaniu do przodu
+  (bez gałki) też nie. Przy odciągnięciu o pełny skok zamka widełki
+  stykają się z czołem zamka płasko (pasy po bokach lufy, do Z 23).
   Pióro kolby nie przecina się z gniazdem, a jaskółczy ogon szyny górnej
   z gniazdem w połówkach.
 - **Druk bez podpór:** jedyne powierzchnie skierowane w dół poza stołem to
@@ -410,7 +474,7 @@ Sprawdziłem skryptami (na makiecie pistoletu z tych samych parametrów):
 - **Ścianki:** najcieńsza ścianka wokół gniazd śrub ma 2,1 mm (1,0 mm tylko
   w fazce pierwszych warstw).
 - **Stół i slicer:** wszystkie części mieszczą się na 256 × 256 mm
-  (połówki z zapasem ok. 3 mm) i tną się bez ostrzeżeń (PrusaSlicer 2.7).
+  (połówki z daszkiem 249,4 × 250 mm, zapas ok. 3 mm) i tną się bez ostrzeżeń (PrusaSlicer 2.7).
 - Wszystkie STL są zamkniętymi bryłami.
 
 Makieta jest uproszczona, więc ten test potwierdza spójność modelu z
@@ -423,8 +487,12 @@ Poza wymiarami pistoletu z kroku 1:
 
 | Parametr | Domyślnie | Opis |
 |---|---|---|
-| `part` | `assembly` | `assembly` / `chassis_L` / `chassis_R` / `top_rail` / `stock` / `acc_rail` / `section_gauge` / `rail_gauge` / `profile_gauge` / `profile_gauge_L` |
-| `slide_pos`, `explode` | 0, 0 | podgląd: położenie zamka, rozsunięcie części |
+| `part` | `assembly` | `assembly` / `chassis_L` / `chassis_R` / `top_rail` / `charger` / `knob` / `stock` / `acc_rail` / `section_gauge` / `rail_gauge` / `profile_gauge` / `profile_gauge_L` |
+| `slide_pos`, `charge_pos`, `explode` | 0, 0, 0 | podgląd: położenie zamka, rączki, rozsunięcie części |
+| `z_bore` | 13 | oś lufy nad dolną krawędzią zamka (środek wycięcia widełek) |
+| `fork_r`, `fork_t`, `fork_z0` | 10,5, 6, 2,5 | promień wycięcia widełek, ich grubość, dolna krawędź |
+| `hood_len` | 10 | o ile daszek wystaje przed czoło zamka |
+| `cg_travel`, `cg_clr` | 58, 0,25 | skok rączki, luz suwaka w rowkach |
 | `print_rot` | 45 | obrót połówek, szyny górnej i szablonów na stole |
 | `strip_t` | 11 | grubość ścian obok zamka (PA-CF: wystarczy 9) |
 | `top_t` | 11 | grubość stropu nad zamkiem |
@@ -460,8 +528,22 @@ openscad -o kolba.stl -D 'part="stock"' -D lop=320 pdp_pcc_chassis.scad
   Rozbierać go (zdjąć zamek) można bez wyjmowania z chassis.
 - Kolba jest stała, wąska (24 mm) i bez regulacji. Nie ma składania ani
   poduszki policzkowej.
-- Nie ma rączki przeładowania: przeładowujesz za tylne nacięcia zamka
-  przez okna. Przednie nacięcia są pod ścianami.
+- **Widełki stoją tuż przy wylocie lufy** (przed czołem zamka), więc
+  dostają gorące gazy i sadzę przy każdym strzale. Krawędź wycięcia jest
+  6 mm od pocisku, ale PETG może się tam z czasem nadtapiać i wykruszać.
+  Traktuj suwak jako część eksploatacyjną: oglądaj widełki co 50 strzałów
+  i wymień, gdy krawędź jest nadpalona albo pęknięta. Jeśli się topi
+  szybko, zwiększ `fork_r` do 11,5 (pchające pasy zrobią się węższe).
+  **Nie strzelaj z pękniętymi widełkami**, kawałek przed lufą to ryzyko.
+- Położenie osi lufy i żerdzi sprężyny wziąłem ze zdjęć czoła (oś ok.
+  13 mm nad dolną krawędzią zamka). Wycięcie jest otwarte od dołu, więc
+  żerdź pod lufą widełek nie dotyka, ale sprawdź na pistolecie, że
+  widełki opierają się o czoło zamka, a nie o lufę.
+- Suwak z gałką (ok. 15 g) wraca do przodu razem z zamkiem po
+  przeładowaniu. Przy strzelaniu stoi z przodu i zamka nie obciąża, ale
+  sprawdź nabojami szkolnymi, że zamek dochodzi do końca.
+- Rączka jest tylko z lewej strony. Okna do przeładowania zostały jako
+  zapas (np. bez suwaka).
 - Pod stropem łuska musi wylecieć bokiem przez okno. Model tego nie
   sprawdzi; sprawdź nabojami szkolnymi i ostrożnie na strzelnicy.
 - Tylna opora tylko dotyka ogona szkieletu przez gumę. Pistolet trzyma

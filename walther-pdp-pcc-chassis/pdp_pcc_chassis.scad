@@ -1,6 +1,6 @@
 // =====================================================================
 //  Chassis PCC (konwersja na karabinek) do Walther PDP Full Size 4,5"
-//  v2.0 (skrzynka) - druk FDM bez podpór, OpenSCAD 2021.01+
+//  v2.1 (skrzynka) - druk FDM bez podpór, OpenSCAD 2021.01+
 //  Wartości domyślne: PETG na Bambu Lab P2S (stół 256 x 256 mm).
 //
 //  Koncepcja:
@@ -16,6 +16,10 @@
 //      zamka), wyrzutowe (z prawej) oraz pod dźwignie zwalniacza zamka i
 //      zaczepy rozkładania (z obu stron, nad spustem),
 //    * celownik przenosi się z zamka na szynę górną,
+//    * v2.1: niewspółbieżna rączka przeładowania po lewej: suwak w rowku
+//      lewej ściany z widełkami przed czołem zamka. Odciągnięcie gałki
+//      pcha zamek do tyłu; przy strzale zamek odchodzi od widełek,
+//      a wracając dopycha je z powrotem do przodu,
 //    * kolba ma pióro wchodzące między połówki (4 śruby M5),
 //    * w narożnikach stropu są 2 pręty gwintowane M5.
 //
@@ -38,11 +42,13 @@
 
 /* [Wybór części] */
 // Co wygenerować. Części inne niż "assembly" i "pistol" są ustawione do druku.
-part = "assembly"; // [assembly, chassis_L, chassis_R, top_rail, stock, acc_rail, section_gauge, rail_gauge, profile_gauge, profile_gauge_L, pistol]
+part = "assembly"; // [assembly, chassis_L, chassis_R, top_rail, charger, knob, stock, acc_rail, section_gauge, rail_gauge, profile_gauge, profile_gauge_L, pistol]
 // Pokaż makietę pistoletu na podglądzie złożenia
 show_pistol = true;
 // Położenie zamka na podglądzie: 0 = z przodu, 1 = pełny odrzut
 slide_pos = 0; // [0:0.1:1]
+// Rączka przeładowania na podglądzie: 0 = z przodu, 1 = odciągnięta
+charge_pos = 0; // [0:0.1:1]
 // Rozsunięcie połówek na podglądzie (mm)
 explode = 0; // [0:1:60]
 // Obrót połówek chassis na stole (45 = po przekątnej stołu 256 mm)
@@ -57,6 +63,8 @@ slide_w = 29.5;
 slide_h = 23;
 // Wysokość najwyższego przyrządu celowniczego (szczerbinki) nad zamkiem
 sight_h = 7;
+// Oś lufy nad dolną krawędzią zamka (zdjęcia czoła: ok. 12-14)
+z_bore = 13;
 // Droga zamka do tyłu przy pełnym odrzucie
 slide_travel = 55;
 // O ile zamek wystaje do przodu poza czoło szyny (zmierzone: szyna kończy się ok. 1 mm za czołem zamka)
@@ -137,6 +145,33 @@ dt_h = 6;
 dt_clr = 0.25;
 // Górna krawędź okien pod stropem
 win_band = 3;
+
+/* [Rączka przeładowania (lewa)] */
+// Daszek przed czołem zamka, w którym stoją widełki
+hood_len = 10;
+// Rowek suwaka w lewej ścianie: dół / góra, głębokość (prawa: rowek
+// prowadzący widełek)
+cg_z0 = 22;
+cg_z1 = 32;
+cg_d = 6;
+cg_dr = 2.75;
+// Luz suwaka w rowkach
+cg_clr = 0.25;
+// Widełki: grubość, promień otworu wokół lufy, dolna krawędź
+fork_t = 6;
+fork_r = 10.5;
+fork_z0 = 2.5;
+// Suwak: tył (zamek z przodu); położenie gałki; występ gałki w szczelinie
+// (długość wzdłuż X) - jego przód opiera się o przód szczeliny = ogranicznik
+cb_x0 = 140;
+x_knob = 170;
+boss_l = 10;
+// Skok rączki (zamek cofa się o slide_travel)
+cg_travel = 58;
+// Gałka: średnica, długość, gniazdo łba M5 x 16
+knob_d = 18;
+knob_l = 14;
+knob_cb = 9;
 // Dolna krawędź pasów
 z_s0 = 1.5;
 // Dolna krawędź płyt na wysokości szkieletu (nad palcem spustowym)
@@ -212,6 +247,11 @@ z_w1 = z_in - win_band;                 // górna krawędź okien
 x_chg0 = x_tun + 8;                     // tył okien do przeładowania
 x_ej1 = ej_x1 + 4;                      // przód okna wyrzutowego
 x_rb = x_rear + 8;                      // śruba szyny górnej
+x_hood = x_nose + hood_len;             // przód daszka
+x_f0 = x_nose + 0.5;                    // tył widełek (rączka z przodu)
+x_f1 = x_f0 + fork_t;
+z_knob = (cg_z0 + cg_z1) / 2;
+boss_h = yo + 0.3 - (ys_in + cg_d - cg_clr);   // występ gałki = grubość skóry
 rod_z = [z_in + top_t / 2];
 slot_x = [for (i = [0:3]) x_dc - slot_first - i * slot_pitch];
 lock_x = [for (i = lock_slots) slot_x[i]];
@@ -316,6 +356,12 @@ function p_core() = [[x_rear, z_rb0], [x_rear, z_top], [x_tun, z_top],
     [x_tun, z_rb0]];
 function p_block() = [[x_rr, z_blk0], [x_rr, z_blk1], [x_nose, z_blk1],
     [x_nose, z_blk0 + 4], [x_nose - 4, z_blk0]];
+// daszek przed czołem zamka (ściany i strop), górny narożnik ścięty
+hood_c = hood_len - 2;
+function p_hood() = [[x_nose - 1, z_s0 - 0.1], [x_nose - 1, z_top],
+    [x_nose + 2, z_top], [x_hood, z_top - hood_c], [x_hood, z_s0 - 0.1]];
+function p_hood_top() = [[x_nose - 1, z_in], [x_nose - 1, z_top],
+    [x_nose + 2, z_top], [x_hood, z_top - hood_c], [x_hood, z_in]];
 // gniazdo jaskółczego ogona szyny górnej (płaszczyzna YZ, y >= 0)
 function p_dt_slot() = [[-1, z_top - dt_h - dt_clr],
     [dt_wb / 2 + dt_clr, z_top - dt_h - dt_clr],
@@ -328,6 +374,9 @@ module half_solid(right = false) {
     // strop nad zamkiem (do płaszczyzny podziału)
     xz([[x_rear, z_in], [x_rear, z_top], [x_nose, z_top], [x_nose, z_in]],
        0, ys_in + 0.1);
+    // daszek przed zamkiem (prowadzi widełki rączki przeładowania)
+    xz(p_hood(), ys_in, yo);
+    xz(p_hood_top(), 0, ys_in + 0.1);
     // płyta na wysokości szkieletu
     xz(p_plate(), yf_in, yo);
     // ściany boczne tunelu i bloku tylnego
@@ -345,7 +394,7 @@ module half_solid(right = false) {
 // (krawędzie pod palcami nie są ostre, a pierwsza warstwa jest węższa).
 module outline_2d(right = false) {
     polygon(p_strip()); polygon(p_plate()); polygon(p_wall());
-    polygon(p_block());
+    polygon(p_block()); polygon(p_hood());
 }
 module envelope(right = false) {
     n = 4;
@@ -373,7 +422,7 @@ module half(right = false) {
         for (z = rod_z) rod_channel(z, rod_x1);
 
         // gniazdo jaskółczego ogona szyny górnej (na całej długości)
-        yz(p_dt_slot(), x_rear - 1, x_nose + 1);
+        yz(p_dt_slot(), x_rear - 1, x_hood + 1);
         // śruba szyny górnej: pół otworu i pół gniazda nakrętki w każdej
         // połówce (nakrętkę wkładasz przy składaniu)
         translate([x_rb, 0, z_top - 18]) cylinder(d = bolt_d, h = 20);
@@ -385,6 +434,20 @@ module half(right = false) {
         if (right)
             xz([[x_ejc, win_z0], [x_ejc, z_w1], [x_ej1, z_w1], [x_ej1, win_z0]],
                ys_in - 1, yo + 1);
+
+        // rączka przeładowania: rowek suwaka i szczelina występu gałki
+        // (lewa), rowek prowadzący widełek (prawa). Rowki są otwarte z
+        // przodu (suwak wychodzi do przodu po zdjęciu gałki); ogranicznikiem
+        // przednim jest przód szczeliny, o który opiera się występ gałki.
+        if (!right) {
+            translate([cb_x0 - cg_travel - 0.5, ys_in - 1, cg_z0])
+                cube([x_hood + 1 - (cb_x0 - cg_travel - 0.5), cg_d + 1, cg_z1 - cg_z0]);
+            translate([x_knob - boss_l / 2 - cg_travel - 0.5, ys_in + cg_d - 0.1, cg_z0 + 0.5])
+                cube([boss_l + cg_travel + 0.5, yo, cg_z1 - cg_z0 - 1]);
+        } else {
+            translate([x_f0 - cg_travel - 0.5, ys_in - 1, cg_z0])
+                cube([x_hood + 1 - (x_f0 - cg_travel - 0.5), cg_dr + 1, cg_z1 - cg_z0]);
+        }
 
         // gniazdo pióra kolby
         translate([x_rear - 1, -1, tng_z0])
@@ -462,6 +525,62 @@ module acc_rail() {
             translate([0, 0, 1 + 3.4]) cylinder(d = head_d, h = h);
         }
     }
+}
+
+// ---------------- rączka przeładowania ----------------
+// Suwak z widełkami, w położeniu "z przodu" (zamek w przednim położeniu).
+// Lewa strona = +Y. Gałka z występem przechodzi przez szczelinę w ścianie
+// i jest przykręcona do suwaka śrubą M5 x 16 (imbus, DIN 912); nakrętka M5
+// (zwykła, DIN 934) w gnieździe od wewnątrz suwaka.
+module charger() {
+    c = cg_clr;
+    yb0 = ys_in + c; yb1 = ys_in + cg_d - c;
+    zb0 = cg_z0 + c; zb1 = cg_z1 - c;
+    difference() {
+        union() {
+            // suwak w rowku lewej ściany
+            translate([cb_x0, yb0, zb0]) cube([x_f0 - cb_x0 + eps, yb1 - yb0, zb1 - zb0]);
+            // widełki przed czołem zamka
+            translate([x_f0, 0, 0]) rotate([90, 0, 90]) linear_extrude(fork_t)
+                difference() {
+                    union() {
+                        translate([-(ys_in - c), fork_z0]) square([2 * (ys_in - c), zb1 - fork_z0]);
+                        translate([-(ys_in + cg_dr - c), zb0]) square([cg_dr + cg_d + 2 * ys_in - 2 * c, zb1 - zb0]);
+                    }
+                    hull() {
+                        translate([0, z_bore]) circle(r = fork_r);
+                        translate([-fork_r, fork_z0 - 1]) square([2 * fork_r, 1]);
+                    }
+                }
+        }
+        // otwór śruby gałki i gniazdo nakrętki od środka (w druku płaska
+        // ściana u góry = krótki mostek)
+        translate([x_knob, 0, z_knob]) {
+            cyl_y(bolt_d, ys_in - 1, yo + 1);
+            translate([0, yb0 - eps, 0]) rotate([-90, 0, 0]) rotate([0, 0, 30])
+                cylinder(d = (8 + 0.3) / cos(30), h = 4.2, $fn = 6);
+        }
+    }
+}
+// Gałka (oś Z = na zewnątrz; podstawa z = 0, występ w z < 0)
+module knob() {
+    difference() {
+        union() { hull() {
+            cylinder(d = knob_d - 2, h = 0.6, $fn = 24);
+            translate([0, 0, 0.6]) cylinder(d = knob_d, h = knob_l - 1.6, $fn = 24);
+            translate([0, 0, knob_l - 1]) cylinder(d = knob_d - 2, h = 1, $fn = 24);
+        }
+        translate([-boss_l / 2, -(cg_z1 - cg_z0 - 1.5) / 2, -boss_h])
+            cube([boss_l, cg_z1 - cg_z0 - 1.5, boss_h + 0.1]); }
+        translate([0, 0, -boss_h - 1]) cylinder(d = bolt_d, h = knob_l + boss_h + 2);
+        translate([0, 0, knob_l - knob_cb]) cylinder(d = 9.2, h = knob_cb + 1);
+        // rowki na palce
+        for (a = [0:30:330]) rotate([0, 0, a]) translate([knob_d / 2 + 0.6, 0, 0])
+            cylinder(d = 2.4, h = knob_l + 1, $fn = 12);
+    }
+}
+module knob_placed() {
+    translate([x_knob, yo + 0.3, z_knob]) rotate([-90, 0, 0]) knob();
 }
 
 // ---------------- szyna górna (Picatinny pod celownik) ----------------
@@ -588,6 +707,9 @@ if (part == "assembly") {
     color([0.9, 0.55, 0.15]) translate([0, -explode, 0]) render() chassis_R();
     color([0.3, 0.32, 0.3]) translate([-explode, 0, 0]) render() stock();
     color([0.22, 0.23, 0.22]) translate([-explode * 2, 0, explode]) render() top_rail();
+    color([0.15, 0.4, 0.75]) translate([explode - charge_pos * slide_travel, 0, 0]) {
+        render() charger(); translate([0, explode, 0]) render() knob_placed();
+    }
     color([0.3, 0.32, 0.3]) translate([acc_x0, 0, z_blk0 - explode])
         mirror([0, 0, 1]) render() acc_rail();
     if (show_pistol) pistol();
@@ -600,6 +722,12 @@ if (part == "assembly") {
 } else if (part == "top_rail") {
     rotate([0, 0, print_rot]) translate([-(x_rear + x_nose) / 2, 0, -(z_top - dt_h)])
         top_rail();
+} else if (part == "charger") {
+    // na stole przednią ścianą widełek
+    translate([0, 0, 0]) rotate([0, 90, 0]) translate([-x_f1, -(ys_in) / 2, 0]) charger();
+} else if (part == "knob") {
+    // do druku: zewnętrzna ściana gałki na stole, występ do góry
+    translate([0, 0, knob_l]) rotate([180, 0, 0]) knob();
 } else if (part == "section_gauge") {
     section_gauge();
 } else if (part == "acc_rail") {
