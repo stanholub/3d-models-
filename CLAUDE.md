@@ -15,10 +15,13 @@ wrzucaj na Dysk Google Stanisława, bez pytania:
   przy nowej wersji dopisz `_v2` itd., nie nadpisuj starych.
 
 Dlaczego: Stanisław drukuje z firmowego MacBooka (bez swoich kont) przez
-Bambu Studio na Bambu Lab P2S w trybie chmury. Folder ma w zakładkach na
-Macu, więc nie musi zapisywać plików na telefonie i przesyłać AirDropem.
+Bambu Studio na Bambu Lab P2S w trybie chmury. Folder jest udostępniony przez link (tylko do odczytu, bez logowania)
+i Stanisław ma go w zakładkach na Macu, więc nie musi zapisywać plików na telefonie i przesyłać AirDropem.
 
 W odpowiedzi podaj nazwy wrzuconych plików i link do folderu:
 https://drive.google.com/drive/folders/1GbeeEEA1bTVvvwIYfmVa_WAtVdpEib2H
+
+Folder jest dostępny dla każdego z linkiem: nie wrzucaj tam niczego
+prywatnego (zdjęć mieszkania, dokumentów), tylko pliki do druku.
 
 Pliki nadal commituj do repozytorium (folder projektu, podfolder `stl/`).
